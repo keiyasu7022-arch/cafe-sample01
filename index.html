@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f0e9dd">
+  <title>陽だまり珈琲 | HIDAMARI COFFEE — 一杯に、しずかな時間を。</title>
+  <meta name="description" content="陽だまり珈琲は、自家焙煎のスペシャルティコーヒーと手づくりの焼き菓子を楽しめる、街角の小さなカフェです。一杯ずつ丁寧に淹れる珈琲と、やわらかな光に包まれた店内で、ゆったりとした時間をお過ごしください。">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" sizes="32x32" href="icon-light-32x32.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" sizes="32x32" href="icon-dark-32x32.png" media="(prefers-color-scheme: dark)">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        fontFamily: {
+          'heading': ["'Shippori Mincho'", 'serif'],
+          'sans': ["'Noto Sans JP'", 'sans-serif'],
+          'mono': ['ui-monospace', 'SFMono-Regular', 'monospace'],
+        },
+        extend: {
+          colors: {
+            background:  'rgb(245 240 228 / <alpha-value>)',
+            foreground:  'rgb(60 46 28 / <alpha-value>)',
+            card:        'rgb(250 247 241 / <alpha-value>)',
+            primary: {
+              DEFAULT:    'rgb(102 74 46 / <alpha-value>)',
+              foreground: 'rgb(245 240 228 / <alpha-value>)',
+            },
+            secondary: {
+              DEFAULT:    'rgb(236 229 214 / <alpha-value>)',
+              foreground: 'rgb(78 60 40 / <alpha-value>)',
+            },
+            muted: {
+              DEFAULT:    'rgb(235 228 212 / <alpha-value>)',
+              foreground: 'rgb(122 101 82 / <alpha-value>)',
+            },
+            accent: {
+              DEFAULT:    'rgb(156 102 54 / <alpha-value>)',
+              foreground: 'rgb(251 249 244 / <alpha-value>)',
+            },
+            border: 'rgb(221 214 196 / <alpha-value>)',
+            input:  'rgb(221 214 196 / <alpha-value>)',
+            ring:   'rgb(156 102 54 / <alpha-value>)',
+          },
+          borderRadius: {
+            sm: '0.15rem',
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Utilities not in Tailwind v3 core */
+    .min-h-dvh    { min-height: 100dvh; }
+    .text-balance { text-wrap: balance; }
+    .text-pretty  { text-wrap: pretty; }
+
+    /* size-* shorthand */
+    .size-4  { width: 1rem;    height: 1rem;    }
+    .size-5  { width: 1.25rem; height: 1.25rem; }
+    .size-6  { width: 1.5rem;  height: 1.5rem;  }
+    .size-10 { width: 2.5rem;  height: 2.5rem;  }
+    .size-11 { width: 2.75rem; height: 2.75rem; }
+    .size-14 { width: 3.5rem;  height: 3.5rem;  }
+    .size-full { width: 100%; height: 100%; }
+
+    /* Gallery grid rows */
+    #gallery-grid { grid-auto-rows: 200px; }
+    @media (min-width: 768px) {
+      #gallery-grid { grid-auto-rows: 220px; }
+    }
+
+    /* Mobile drawer */
+    #mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #mobile-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #drawer-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: 18rem;
+      max-width: 80%;
+      display: flex;
+      flex-direction: column;
+      background-color: rgb(245 240 228);
+      padding: 1.5rem;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+      transform: translateX(100%);
+      transition: transform 0.3s;
+    }
+    #mobile-drawer.open #drawer-panel {
+      transform: translateX(0);
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Body defaults */
+    *, *::before, *::after { border-color: rgb(221 214 196); }
+  </style>
+</head>
+
+<body class="font-sans antialiased bg-background text-foreground">
+
+  <!-- ============ HEADER ============ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+
+      <a href="#top" id="logo-link" class="flex flex-col leading-none transition-colors text-background">
+        <span class="font-heading text-lg font-semibold tracking-wide md:text-xl">陽だまり珈琲</span>
+        <span class="text-[0.6rem] tracking-[0.35em] opacity-80">HIDAMARI COFFEE</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 lg:flex">
+        <a href="#concept" class="nav-link text-sm font-medium transition-opacity hover:opacity-60 text-background">コンセプト</a>
+        <a href="#menu"    class="nav-link text-sm font-medium transition-opacity hover:opacity-60 text-background">メニュー</a>
+        <a href="#story"   class="nav-link text-sm font-medium transition-opacity hover:opacity-60 text-background">私たちのこと</a>
+        <a href="#gallery" class="nav-link text-sm font-medium transition-opacity hover:opacity-60 text-background">ギャラリー</a>
+        <a href="#access"  class="nav-link text-sm font-medium transition-opacity hover:opacity-60 text-background">アクセス</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#access" class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90 md:inline-block">
+          ご予約
+        </a>
+        <button type="button" id="menu-btn" aria-label="メニューを開く" class="lg:hidden text-background">
+          <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-drawer">
+      <div id="drawer-backdrop" class="absolute inset-0 bg-foreground/40"></div>
+      <div id="drawer-panel">
+        <div class="flex items-center justify-between">
+          <span class="font-heading text-lg font-semibold text-foreground">陽だまり珈琲</span>
+          <button type="button" id="close-btn" aria-label="メニューを閉じる" class="text-foreground">
+            <svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+        <nav class="mt-10 flex flex-col gap-6">
+          <a href="#concept" class="drawer-link font-heading text-lg text-foreground transition-colors hover:text-accent">コンセプト</a>
+          <a href="#menu"    class="drawer-link font-heading text-lg text-foreground transition-colors hover:text-accent">メニュー</a>
+          <a href="#story"   class="drawer-link font-heading text-lg text-foreground transition-colors hover:text-accent">私たちのこと</a>
+          <a href="#gallery" class="drawer-link font-heading text-lg text-foreground transition-colors hover:text-accent">ギャラリー</a>
+          <a href="#access"  class="drawer-link font-heading text-lg text-foreground transition-colors hover:text-accent">アクセス</a>
+        </nav>
+        <a href="#access" id="drawer-reserve" class="mt-auto rounded-full bg-accent px-5 py-3 text-center text-sm font-medium text-accent-foreground">
+          ご予約
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section id="top" class="relative flex min-h-dvh items-end overflow-hidden">
+      <img
+        src="images/hero-cafe.png"
+        alt="やわらかな光に包まれた陽だまり珈琲の店内"
+        class="absolute inset-0 size-full object-cover"
+      >
+      <div class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-foreground/20"></div>
+
+      <div class="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-32 md:px-8 md:pb-24">
+        <p class="mb-5 text-sm tracking-[0.3em] text-background/80">SINCE 2012 — 自家焙煎珈琲店</p>
+        <h1 class="font-heading text-5xl font-medium leading-[1.1] text-balance text-background sm:text-6xl md:text-7xl lg:text-8xl">
+          一杯に、<br>しずかな時間を。
+        </h1>
+        <p class="mt-6 max-w-md text-pretty leading-relaxed text-background/85">
+          丁寧に焙煎した豆を、一杯ずつハンドドリップで。
+          木のぬくもりとやわらかな光に包まれた店内で、ゆっくりと流れる時間をお楽しみください。
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#menu" class="rounded-full bg-background px-7 py-3.5 text-sm font-medium text-foreground transition-opacity hover:opacity-90">
+            メニューを見る
+          </a>
+          <a href="#access" class="rounded-full border border-background/50 px-7 py-3.5 text-sm font-medium text-background transition-colors hover:bg-background/10">
+            アクセス・営業時間
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONCEPT ============ -->
+    <section id="concept" class="bg-background py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="mb-4 text-sm tracking-[0.3em] text-accent">CONCEPT</p>
+          <h2 class="font-heading text-3xl font-medium leading-snug text-balance md:text-4xl">
+            日々の暮らしに、<br class="sm:hidden">ほっとひと息を。
+          </h2>
+          <p class="mt-6 leading-relaxed text-muted-foreground text-pretty">
+            陽だまり珈琲は、街角の小さなカフェです。
+            特別な日も、なんでもない一日も。あたたかな珈琲とともに、あなたのそばにそっと寄り添えたら。
+          </p>
+        </div>
+
+        <div class="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          <!-- 自家焙煎 -->
+          <div class="text-center md:text-left">
+            <div class="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-secondary md:mx-0">
+              <svg class="size-6 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 0 0 4-4V4"/><path d="M6 2v2"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-medium">自家焙煎の一杯</h3>
+            <p class="mt-3 leading-relaxed text-muted-foreground text-pretty">
+              世界各地から届く生豆を、その日の気温や湿度に合わせて少量ずつ焙煎。香りの立つ一杯をお届けします。
+            </p>
+          </div>
+          <!-- 焼き菓子 -->
+          <div class="text-center md:text-left">
+            <div class="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-secondary md:mx-0">
+              <svg class="size-6 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-medium">手づくりの焼き菓子</h3>
+            <p class="mt-3 leading-relaxed text-muted-foreground text-pretty">
+              国産素材にこだわった、やさしい甘さの焼き菓子。珈琲との相性を考えて、店内で毎朝焼き上げています。
+            </p>
+          </div>
+          <!-- 居場所 -->
+          <div class="text-center md:text-left">
+            <div class="mx-auto mb-5 flex size-14 items-center justify-center rounded-full bg-secondary md:mx-0">
+              <svg class="size-6 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/><path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/><path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+              </svg>
+            </div>
+            <h3 class="font-heading text-xl font-medium">やわらかな居場所</h3>
+            <p class="mt-3 leading-relaxed text-muted-foreground text-pretty">
+              大きな窓から差し込む光と、木のぬくもり。ひとりでも、誰かと一緒でも、心ほどける時間をどうぞ。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section id="menu" class="bg-secondary py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-16 max-w-2xl">
+          <p class="mb-4 text-sm tracking-[0.3em] text-accent">MENU</p>
+          <h2 class="font-heading text-3xl font-medium leading-snug text-balance md:text-4xl">お品書き</h2>
+          <p class="mt-5 leading-relaxed text-muted-foreground text-pretty">
+            季節ごとに少しずつ移ろうメニュー。掲載は一例です。店頭の黒板で、その日のおすすめもご案内しています。
+          </p>
+        </div>
+
+        <div class="grid gap-14 md:grid-cols-2 md:gap-20">
+          <!-- Coffee & Drink -->
+          <div>
+            <p class="mb-2 text-xs tracking-[0.3em] text-accent">COFFEE & DRINK</p>
+            <h3 class="mb-8 font-heading text-2xl font-medium md:text-3xl">珈琲・ドリンク</h3>
+            <ul class="flex flex-col gap-6">
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">本日のドリップ珈琲</p>
+                  <p class="mt-1 text-sm text-muted-foreground">日替わりのシングルオリジン</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥520</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">陽だまりブレンド</p>
+                  <p class="mt-1 text-sm text-muted-foreground">深煎り・やわらかな苦みと余韻</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥540</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">カフェラテ</p>
+                  <p class="mt-1 text-sm text-muted-foreground">なめらかなミルクと一体に</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥580</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">水出しアイスコーヒー</p>
+                  <p class="mt-1 text-sm text-muted-foreground">8時間かけて抽出したまろやかな一杯</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥600</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">カフェモカ</p>
+                  <p class="mt-1 text-sm text-muted-foreground">ビターチョコレートを合わせて</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥620</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sweets & Food -->
+          <div>
+            <p class="mb-2 text-xs tracking-[0.3em] text-accent">SWEETS & FOOD</p>
+            <h3 class="mb-8 font-heading text-2xl font-medium md:text-3xl">お菓子・軽食</h3>
+            <ul class="flex flex-col gap-6">
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">厚切りはちみつトースト</p>
+                  <p class="mt-1 text-sm text-muted-foreground">発酵バターと国産はちみつ</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥640</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">自家製ベイクドチーズケーキ</p>
+                  <p class="mt-1 text-sm text-muted-foreground">濃厚でなめらかな口どけ</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥580</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">季節のスコーン</p>
+                  <p class="mt-1 text-sm text-muted-foreground">クロテッドクリーム添え</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥520</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">ガトーショコラ</p>
+                  <p class="mt-1 text-sm text-muted-foreground">甘さひかえめ・大人の味わい</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥560</span>
+              </li>
+              <li class="flex items-baseline gap-4 border-b border-border pb-6">
+                <div class="flex-1">
+                  <p class="font-medium">本日の焼き菓子盛り合わせ</p>
+                  <p class="mt-1 text-sm text-muted-foreground">3種のお楽しみプレート</p>
+                </div>
+                <span class="font-mono text-sm text-foreground">¥780</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="mt-12 text-sm text-muted-foreground">※ 価格はすべて税込です。</p>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section id="story" class="bg-background py-24 md:py-32">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-8">
+        <div class="relative">
+          <img
+            src="images/barista.png"
+            alt="一杯ずつハンドドリップで珈琲を淹れるバリスタ"
+            class="aspect-[4/5] w-full rounded-sm object-cover"
+          >
+          <img
+            src="images/beans.png"
+            alt="焙煎したばかりの珈琲豆"
+            class="absolute -bottom-8 -right-4 hidden aspect-square w-40 rounded-sm border-4 border-background object-cover shadow-lg md:block lg:w-52"
+          >
+        </div>
+
+        <div class="md:pl-6">
+          <p class="mb-4 text-sm tracking-[0.3em] text-accent">OUR STORY</p>
+          <h2 class="font-heading text-3xl font-medium leading-snug text-balance md:text-4xl">
+            一杯の珈琲が、<br>誰かの一日を、そっと支える。
+          </h2>
+          <div class="mt-6 flex flex-col gap-4 leading-relaxed text-muted-foreground text-pretty">
+            <p>
+              2012年、小さな焙煎機ひとつから始まった陽だまり珈琲。
+              「飲んだ人が、ふっと肩の力を抜けるような一杯を」という想いは、今も変わりません。
+            </p>
+            <p>
+              豆の個性を見極め、その日の天候に合わせて焙煎を調整する。
+              手間はかかりますが、その違いはきっとカップの中に表れます。
+              街の喫茶店として、これからも一杯ずつ、丁寧に。
+            </p>
+          </div>
+          <p class="mt-8 font-heading text-lg">
+            店主 — 田中 陽介
+            <span class="ml-3 text-sm font-normal text-muted-foreground">Yosuke Tanaka</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="gallery" class="bg-secondary py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-12 text-center">
+          <p class="mb-4 text-sm tracking-[0.3em] text-accent">GALLERY</p>
+          <h2 class="font-heading text-3xl font-medium leading-snug text-balance md:text-4xl">店内の風景</h2>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+          <div class="overflow-hidden rounded-sm md:col-span-2 md:row-span-2">
+            <img src="images/latte-art.png" alt="丁寧に描かれたラテアート" class="size-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+          <div class="overflow-hidden rounded-sm">
+            <img src="images/pastry.png" alt="手づくりのチーズケーキと焼き菓子" class="size-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+          <div class="overflow-hidden rounded-sm">
+            <img src="images/interior.png" alt="窓辺のやわらかな光が差し込む店内の一角" class="size-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+          <div class="overflow-hidden rounded-sm">
+            <img src="images/toast.png" alt="厚切りのはちみつトースト" class="size-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+          <div class="overflow-hidden rounded-sm">
+            <img src="images/beans.png" alt="焙煎したての珈琲豆" class="size-full object-cover transition-transform duration-500 hover:scale-105">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACCESS ============ -->
+    <section id="access" class="bg-background py-24 md:py-32">
+      <div class="mx-auto max-w-7xl px-5 md:px-8">
+        <div class="mb-16 text-center">
+          <p class="mb-4 text-sm tracking-[0.3em] text-accent">ACCESS & RESERVATION</p>
+          <h2 class="font-heading text-3xl font-medium leading-snug text-balance md:text-4xl">アクセス・ご予約</h2>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <!-- Info -->
+          <div>
+            <ul class="flex flex-col gap-8">
+              <!-- 所在地 -->
+              <li class="flex gap-4">
+                <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
+                  <svg class="size-5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-heading text-lg font-medium">所在地</p>
+                  <div class="mt-1 text-muted-foreground">
+                    <p class="leading-relaxed">〒150-0001</p>
+                    <p class="leading-relaxed">東京都渋谷区神宮前 4-12-8</p>
+                    <p class="leading-relaxed">陽だまりビル 1F</p>
+                  </div>
+                </div>
+              </li>
+              <!-- 営業時間 -->
+              <li class="flex gap-4">
+                <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
+                  <svg class="size-5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-heading text-lg font-medium">営業時間</p>
+                  <div class="mt-1 text-muted-foreground">
+                    <p class="leading-relaxed">平日  8:00 – 19:00</p>
+                    <p class="leading-relaxed">土日祝  9:00 – 18:00</p>
+                    <p class="leading-relaxed">定休日  毎週水曜日</p>
+                  </div>
+                </div>
+              </li>
+              <!-- お問い合わせ -->
+              <li class="flex gap-4">
+                <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
+                  <svg class="size-5 text-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9A16 16 0 0 0 15 16.09l1.95-1.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 24 16.28z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-heading text-lg font-medium">お問い合わせ</p>
+                  <div class="mt-1 text-muted-foreground">
+                    <p class="leading-relaxed">03-1234-5678</p>
+                    <p class="leading-relaxed">info@hidamari-coffee.jp</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+
+            <div class="mt-8 overflow-hidden rounded-sm border border-border">
+              <iframe
+                title="陽だまり珈琲の地図"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=139.700%2C35.665%2C139.715%2C35.675&layer=mapnik"
+                class="h-56 w-full"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Reservation form -->
+          <div class="rounded-sm bg-secondary p-7 md:p-10">
+            <h3 class="font-heading text-2xl font-medium">ご予約フォーム</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+              4名様以上のご利用は事前のご予約をおすすめしています。
+            </p>
+
+            <div id="form-success" class="hidden mt-8 rounded-sm border border-accent/30 bg-background p-6 text-center">
+              <p class="font-heading text-lg font-medium text-accent">ご予約を承りました</p>
+              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+                確認のご連絡を差し上げます。ご来店を心よりお待ちしております。
+              </p>
+            </div>
+
+            <form id="reservation-form" class="mt-7 flex flex-col gap-5">
+              <div class="flex flex-col gap-2">
+                <label for="r-name" class="text-sm font-medium">お名前</label>
+                <input id="r-name" required
+                  class="rounded-sm border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent"
+                  placeholder="山田 花子">
+              </div>
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div class="flex flex-col gap-2">
+                  <label for="r-date" class="text-sm font-medium">ご希望日</label>
+                  <input id="r-date" type="date" required
+                    class="rounded-sm border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent">
+                </div>
+                <div class="flex flex-col gap-2">
+                  <label for="r-people" class="text-sm font-medium">人数</label>
+                  <select id="r-people"
+                    class="rounded-sm border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent">
+                    <option>1名</option>
+                    <option>2名</option>
+                    <option>3名</option>
+                    <option>4名</option>
+                    <option>5名</option>
+                    <option>6名以上</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="r-note" class="text-sm font-medium">ご要望（任意）</label>
+                <textarea id="r-note" rows="3"
+                  class="resize-none rounded-sm border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent"
+                  placeholder="窓際の席を希望、など"></textarea>
+              </div>
+              <button type="submit"
+                class="mt-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90">
+                予約を送信する
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-primary text-primary-foreground">
+    <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-20">
+      <div class="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
+
+        <div class="max-w-sm">
+          <p class="font-heading text-2xl font-semibold tracking-wide">陽だまり珈琲</p>
+          <p class="mt-1 text-xs tracking-[0.35em] opacity-70">HIDAMARI COFFEE</p>
+          <p class="mt-5 leading-relaxed opacity-80 text-pretty">
+            一杯ずつ、丁寧に。街角であなたをお待ちしている小さな自家焙煎珈琲店です。
+          </p>
+          <div class="mt-6 flex gap-4">
+            <!-- AtSign (Instagram風) -->
+            <a href="#" aria-label="SNSリンク" class="flex size-10 items-center justify-center rounded-full border border-primary-foreground/30 transition-colors hover:bg-primary-foreground/10">
+              <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>
+              </svg>
+            </a>
+            <!-- MessageCircle (LINE風) -->
+            <a href="#" aria-label="SNSリンク" class="flex size-10 items-center justify-center rounded-full border border-primary-foreground/30 transition-colors hover:bg-primary-foreground/10">
+              <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+              </svg>
+            </a>
+            <!-- Send (Telegram風) -->
+            <a href="#" aria-label="SNSリンク" class="flex size-10 items-center justify-center rounded-full border border-primary-foreground/30 transition-colors hover:bg-primary-foreground/10">
+              <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/>
+                <path d="m21.854 2.147-10.94 10.939"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-3">
+          <a href="#concept" class="text-sm opacity-80 transition-opacity hover:opacity-100">コンセプト</a>
+          <a href="#menu"    class="text-sm opacity-80 transition-opacity hover:opacity-100">メニュー</a>
+          <a href="#story"   class="text-sm opacity-80 transition-opacity hover:opacity-100">私たちのこと</a>
+          <a href="#gallery" class="text-sm opacity-80 transition-opacity hover:opacity-100">ギャラリー</a>
+          <a href="#access"  class="text-sm opacity-80 transition-opacity hover:opacity-100">アクセス</a>
+        </nav>
+
+        <div class="text-sm leading-relaxed opacity-80">
+          <p>東京都渋谷区神宮前 4-12-8</p>
+          <p>陽だまりビル 1F</p>
+          <p class="mt-3">平日 8:00 – 19:00</p>
+          <p>土日祝 9:00 – 18:00</p>
+          <p class="mt-1">定休日：毎週水曜日</p>
+        </div>
+      </div>
+
+      <div class="mt-14 border-t border-primary-foreground/20 pt-6 text-xs opacity-60">
+        <p>© 2025 HIDAMARI COFFEE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- Header scroll behavior ----
+    const header    = document.getElementById('site-header');
+    const logoLink  = document.getElementById('logo-link');
+    const navLinks  = header.querySelectorAll('.nav-link');
+    const menuBtn   = document.getElementById('menu-btn');
+
+    function updateHeader() {
+      const scrolled = window.scrollY > 24;
+      if (scrolled) {
+        header.style.backgroundColor = 'rgb(245 240 228 / 0.9)';
+        header.style.backdropFilter  = 'blur(12px)';
+        header.style.borderBottom    = '1px solid rgb(221 214 196)';
+        logoLink.style.color = '';
+        logoLink.classList.remove('text-background');
+        logoLink.classList.add('text-foreground');
+        navLinks.forEach(l => {
+          l.classList.remove('text-background');
+          l.classList.add('text-foreground');
+        });
+        menuBtn.classList.remove('text-background');
+        menuBtn.classList.add('text-foreground');
+      } else {
+        header.style.backgroundColor = 'transparent';
+        header.style.backdropFilter  = 'none';
+        header.style.borderBottom    = 'none';
+        logoLink.classList.add('text-background');
+        logoLink.classList.remove('text-foreground');
+        navLinks.forEach(l => {
+          l.classList.add('text-background');
+          l.classList.remove('text-foreground');
+        });
+        menuBtn.classList.add('text-background');
+        menuBtn.classList.remove('text-foreground');
+      }
+    }
+
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+
+    // ---- Mobile drawer ----
+    const drawer        = document.getElementById('mobile-drawer');
+    const drawerBackdrop= document.getElementById('drawer-backdrop');
+    const closeBtn      = document.getElementById('close-btn');
+    const drawerLinks   = drawer.querySelectorAll('.drawer-link');
+    const drawerReserve = document.getElementById('drawer-reserve');
+
+    const openDrawer  = () => drawer.classList.add('open');
+    const closeDrawer = () => drawer.classList.remove('open');
+
+    menuBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    drawerLinks.forEach(l => l.addEventListener('click', closeDrawer));
+    drawerReserve.addEventListener('click', closeDrawer);
+
+    // ---- Reservation form ----
+    const form        = document.getElementById('reservation-form');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      formSuccess.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
